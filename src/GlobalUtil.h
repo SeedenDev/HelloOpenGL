@@ -47,7 +47,7 @@ namespace File {
         //TODO: refactor with this UTF8 way of opening/accessing files everywhere in the project (and like i should just ALWAYS use it when i'm handling files)
         const std::filesystem::path utf8Path(std::u8string(filePath.begin(), filePath.end()));
         const std::u8string absolutePath = std::filesystem::absolute(utf8Path).u8string();
-        std::cout << "File path: " << std::string(absolutePath.begin(), absolutePath.end()) << std::endl;
+        std::cout << "Loading file: " << std::string(absolutePath.begin(), absolutePath.end()) << std::endl;
 
         std::ifstream stream(utf8Path, std::ios::binary);
         if (!stream) throw std::runtime_error("Failed to open file.");

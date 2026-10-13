@@ -54,7 +54,7 @@ int main()
     const std::u8string workingDir = std::filesystem::current_path().u8string();
     std::cout << "Working dir: " << std::string(workingDir.begin(), workingDir.end()) << std::endl;
 
-    const bool SPONZA_MAP = 0, CUSTOM_FB = 1;
+    const bool SPONZA_MAP = 1, CUSTOM_FB = 1;
 
     ApplicationWindow appWindow("Hello OpenGL", 1080, 720);
 
@@ -320,6 +320,26 @@ int main()
     Shader skyboxShader("assets/shaders/skybox.vert", "assets/shaders/skybox.frag");
     /* ------------- */
 
+    // Test geometry shaders
+    Shader geometryShader("assets/shaders/basicGeometry.vert", "assets/shaders/basicGeometry.frag", "assets/shaders/basicGeometry.geom");
+    float points[] = {
+        -0.5f,  0.5f, 1.0f, 0.0f, 0.0f, // top-left
+         0.5f,  0.5f, 0.0f, 1.0f, 0.0f, // top-right
+         0.5f, -0.5f, 0.0f, 0.0f, 1.0f, // bottom-right
+        -0.5f, -0.5f, 1.0f, 1.0f, 0.0f  // bottom-left
+    };
+    VertexArray geomVao;
+    VertexBuffer geomVbo(points, sizeof(points));
+    VertexLayout geomLayout;
+    geomLayout.AddAttr<float>(2);
+    geomLayout.AddAttr<float>(3);
+    geomVao.ApplyLayout(geomVbo, geomLayout);
+    geomVao.Unbind();
+    geomVbo.Unbind();
+
+    Shader explodeShader("assets/shaders/explode.vert", "assets/shaders/basicLighting.frag", "assets/shaders/explode.geom");
+    //----------------------
+
     Framebuffer* fullscreenFb = NULL;
     //Note: not sure about having both of them. I think it's either renderRes either a scale based on the window size?
     float renderScale = 1.0f; // also add a render size in game settings (like WxH)
@@ -355,7 +375,12 @@ int main()
     unsigned int avgBufferPtr = 0;
     float avgBuffer[avgBufferSize] = { 0 };
 
+    // Shader that will be the one in charge of the lighting: can be switch to the exploded version for testing
+    bool explodedView = 0;
+    Shader* drawingShaderPtr = &basicLightingShader;
+
     //glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    glPointSize(3);
 
     while (!appWindow.ShouldClose())
     {
@@ -391,7 +416,8 @@ int main()
             //appWindow.SetTitle(windowTitle);
             lastTime = currentTime;
 
-            /* Update */
+            /* Hot-reload shaders */
+            //TODO: watch shader files and reload only if modified bc holy shit it spams the console so much (+ it'd avoid forgetting to add a new shader here..)
             if (Input::isKeyDown(GLFW_KEY_R))
             {
                 basicUnlitShader.Reload();
@@ -404,6 +430,8 @@ int main()
                 basicLightingShader.Reload();
                 screenQuadShader.Reload();
                 skyboxShader.Reload();
+                geometryShader.Reload();
+                explodeShader.Reload();
             }
             appWindow.Update();
             camera.Update(deltaTime);
@@ -438,12 +466,18 @@ int main()
             // glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
             // => glStencilOpSeparate(GLenum face, GLenum sfail, GLenum dpfail, GLenum dppass) also exists, else it is set for both GL_FRONT_AND_BACK
 
+            // geometry shader tests
+            // geometryShader.Bind();
+            // geomVao.Bind();
+            // glDrawArrays(GL_POINTS, 0, 4);
+            //----------------------
+
             doubleTextureShader.Bind();
             doubleTextureShader.SetUniform1f("u_Time", currentTime);
 
             // My eyes are bleeding with all of these duplicated lines but it'll be changed soon (it's just the Cube/Square implementation should be rewritten it's bad but idc for now)
             glm::mat4 model = quad.GetModelMatrix();
-            glm::mat4 MVP = projection * view * model;
+            // glm::mat4 MVP = projection * view * model;
             // doubleTextureShader.SetUniformMat4f("u_View", view);
             // doubleTextureShader.SetUniformMat4f("u_Projection", projection);
             doubleTextureShader.SetUniformMat4f("u_Model", model);
@@ -452,15 +486,16 @@ int main()
             quad.Draw();
             doubleTextureShader.Unbind();
 
-            basicLightingShader.Bind();
-            // basicLightingShader.SetUniformMat4f("u_View", view);
-            // basicLightingShader.SetUniformMat4f("u_Projection", projection);
-            basicLightingShader.SetUniform1i("u_FogEnabled", enableFog);
-            basicLightingShader.SetUniform1f("u_FogMin", fogMinDist);
-            basicLightingShader.SetUniform1f("u_FogMax", fogMaxDist);
-            basicLightingShader.SetUniform1f("u_Time", currentTime); // for emissive texture cool animation
-            basicLightingShader.SetUniformVec3f("u_CameraPos", camera.GetPosition());
-            basicLightingShader.SetUniform1i("u_VisualDebugMode", visualDebugMode);
+            Shader& drawingShader = *drawingShaderPtr;
+            drawingShader.Bind();
+            // drawingShader.SetUniformMat4f("u_View", view);
+            // drawingShader.SetUniformMat4f("u_Projection", projection);
+            drawingShader.SetUniform1i("u_FogEnabled", enableFog);
+            drawingShader.SetUniform1f("u_FogMin", fogMinDist);
+            drawingShader.SetUniform1f("u_FogMax", fogMaxDist);
+            drawingShader.SetUniform1f("u_Time", currentTime); // for emissive texture cool animation
+            drawingShader.SetUniformVec3f("u_CameraPos", camera.GetPosition());
+            drawingShader.SetUniform1i("u_VisualDebugMode", visualDebugMode);
 
             lightsData.reserve(lightsList.size());
             //TODO: the Common interfaces thing could be removed with proper implementations i think.. (btw I read CPP casts are now faster that C-style ones on modern compiler so..)
@@ -485,7 +520,7 @@ int main()
                     {
                         GlobalLight* gl = static_cast<GlobalLight*>(light);
                         //uniform = "u_GlobalLights[" + std::to_string(globalLightCount) + "]";
-                        //basicLightingShader.SetUniformVec3f(uniform + ".position", static_cast<Common::HasPosition*>(gl)->GetPosition());
+                        //drawingShader.SetUniformVec3f(uniform + ".position", static_cast<Common::HasPosition*>(gl)->GetPosition());
                         data.position = glm::vec4(static_cast<Common::HasPosition*>(gl)->GetPosition(), 0.0f);
                         //globalLightCount++;
                     }   break;
@@ -493,7 +528,7 @@ int main()
                     {
                         DirectionalLight* dl = static_cast<DirectionalLight*>(light);
                         //uniform = "u_DirectionalLights[" + std::to_string(directionalLightCount) + "]";
-                        //basicLightingShader.SetUniformVec3f(uniform + ".direction", static_cast<Common::HasDirection*>(dl)->GetDirection());
+                        //drawingShader.SetUniformVec3f(uniform + ".direction", static_cast<Common::HasDirection*>(dl)->GetDirection());
                         data.direction = glm::vec4(static_cast<Common::HasDirection*>(dl)->GetDirection(), 0.0f);
                         //directionalLightCount++;
                     }   break;
@@ -501,10 +536,10 @@ int main()
                     {
                         PointLight* pl = static_cast<PointLight*>(light);
                         //uniform = "u_PointLights[" + std::to_string(pointLightCount) + "]";
-                        //basicLightingShader.SetUniformVec3f(uniform + ".position", static_cast<Common::HasPosition*>(pl)->GetPosition());
-                        //basicLightingShader.SetUniform1f(uniform + ".constant", pl->GetConstant());
-                        //basicLightingShader.SetUniform1f(uniform + ".linear", pl->GetLinear());
-                        //basicLightingShader.SetUniform1f(uniform + ".quadratic", pl->GetQuadratic());
+                        //drawingShader.SetUniformVec3f(uniform + ".position", static_cast<Common::HasPosition*>(pl)->GetPosition());
+                        //drawingShader.SetUniform1f(uniform + ".constant", pl->GetConstant());
+                        //drawingShader.SetUniform1f(uniform + ".linear", pl->GetLinear());
+                        //drawingShader.SetUniform1f(uniform + ".quadratic", pl->GetQuadratic());
                         data.position = glm::vec4(static_cast<Common::HasPosition*>(pl)->GetPosition(), 0.0f);
                         data.constant = pl->GetConstant();
                         data.linear = pl->GetLinear();
@@ -515,10 +550,10 @@ int main()
                     {
                         Spotlight* sl = static_cast<Spotlight*>(light);
                         //uniform = "u_Spotlights[" + std::to_string(spotlightCount) + "]";
-                        //basicLightingShader.SetUniformVec3f(uniform + ".position", static_cast<Common::HasPosition*>(sl)->GetPosition());
-                        //basicLightingShader.SetUniformVec3f(uniform + ".direction", static_cast<Common::HasDirection*>(sl)->GetDirection());
-                        //basicLightingShader.SetUniform1f(uniform + ".innerCutOff", sl->GetComputedInnerCutOff());
-                        //basicLightingShader.SetUniform1f(uniform + ".outerCutOff", sl->GetComputedOuterCutOff());
+                        //drawingShader.SetUniformVec3f(uniform + ".position", static_cast<Common::HasPosition*>(sl)->GetPosition());
+                        //drawingShader.SetUniformVec3f(uniform + ".direction", static_cast<Common::HasDirection*>(sl)->GetDirection());
+                        //drawingShader.SetUniform1f(uniform + ".innerCutOff", sl->GetComputedInnerCutOff());
+                        //drawingShader.SetUniform1f(uniform + ".outerCutOff", sl->GetComputedOuterCutOff());
                         data.position = glm::vec4(static_cast<Common::HasPosition*>(sl)->GetPosition(), 0.0f);
                         data.direction = glm::vec4(static_cast<Common::HasDirection*>(sl)->GetDirection(), 0.0f);
                         data.innerCutOff = sl->GetComputedInnerCutOff();
@@ -535,13 +570,13 @@ int main()
                         //spotlightCount++;
                     }   break;
                 }
-                //basicLightingShader.SetUniformVec3f(uniform + ".ambient", light->GetAmbientColor());
-                //basicLightingShader.SetUniformVec3f(uniform + ".diffuse", light->GetDiffuseColor());
-                //basicLightingShader.SetUniformVec3f(uniform + ".specular", light->GetSpecularColor());
+                //drawingShader.SetUniformVec3f(uniform + ".ambient", light->GetAmbientColor());
+                //drawingShader.SetUniformVec3f(uniform + ".diffuse", light->GetDiffuseColor());
+                //drawingShader.SetUniformVec3f(uniform + ".specular", light->GetSpecularColor());
 
                 lightsData.emplace_back(data);
             }
-            basicLightingShader.SetUniform1i("u_LightCount", lightsData.size());
+            drawingShader.SetUniform1i("u_LightCount", lightsData.size());
             if (lightsData.size() > 0)
             {
                 glBindBuffer(GL_SHADER_STORAGE_BUFFER, lightsSSBO);
@@ -555,48 +590,50 @@ int main()
             }
             lightsData.clear();
 
-            //basicLightingShader.SetUniform1i("u_GlobalLightCount", globalLightCount);
-            //basicLightingShader.SetUniform1i("u_DirectionalLightCount", directionalLightCount);
-            //basicLightingShader.SetUniform1i("u_PointLightCount", pointLightCount);
-            //basicLightingShader.SetUniform1i("u_SpotlightCount", spotlightCount);
+            //drawingShader.SetUniform1i("u_GlobalLightCount", globalLightCount);
+            //drawingShader.SetUniform1i("u_DirectionalLightCount", directionalLightCount);
+            //drawingShader.SetUniform1i("u_PointLightCount", pointLightCount);
+            //drawingShader.SetUniform1i("u_SpotlightCount", spotlightCount);
 
             //Everything below: very bad because it's not instanced rendering
             if (SPONZA_MAP)
             {
+                drawingShader.SetUniform1i("u_Envmap", 25);
+
                 model = glm::mat4(1.0f);
                 // model = glm::translate(model, glm::vec3(0.0f, -1.0f, 0.0f));
                 model = glm::scale(model, glm::vec3(1.0f));
                 // model = glm::rotate(model, glm::radians(0.0f), glm::vec3(0.0f, 0.0f, 1.0f));
                 // MVP = projection * view * model;
-                basicLightingShader.SetUniformMat4f("u_Model", model);
-                // basicLightingShader.SetUniformMat4f("u_MVP", MVP);
-                customModel.Draw(basicLightingShader);
+                drawingShader.SetUniformMat4f("u_Model", model);
+                // drawingShader.SetUniformMat4f("u_MVP", MVP);
+                customModel.Draw(drawingShader);
 
                 model = glm::mat4(1.0f);
                 model = glm::translate(model, glm::vec3(0.0f, 3.0f, 0.0f));
                 model = glm::scale(model, glm::vec3(0.1f));
                 // model = glm::rotate(model, glm::radians(0.0f), glm::vec3(0.0f, 0.0f, 1.0f));
                 // MVP = projection * view * model;
-                basicLightingShader.SetUniformMat4f("u_Model", model);
-                // basicLightingShader.SetUniformMat4f("u_MVP", MVP);
-                backpackModel.Draw(basicLightingShader);
+                drawingShader.SetUniformMat4f("u_Model", model);
+                // drawingShader.SetUniformMat4f("u_MVP", MVP);
+                backpackModel.Draw(drawingShader);
             }
             else
             {
                 // everything set by hand because Material can't really retrieve a texture because for now the system
                 // is tied to the Model loader and not to an asset system
-                basicLightingShader.SetUniform1i("u_Material.hasDiffuse", 1);
-                basicLightingShader.SetUniform1i("u_Material.hasSpecular", 1);
-                basicLightingShader.SetUniform1i("u_Material.hasEmissive", 1);
-                basicLightingShader.SetUniform1i("u_Material.diffuseMap", 10);
-                basicLightingShader.SetUniform1i("u_Material.specularMap", 11);
-                basicLightingShader.SetUniform1i("u_Material.emissiveMap", 12);
-                basicLightingShader.SetUniform1f("u_Material.shininess", 64.f);
-                basicLightingShader.SetUniform1f("u_Material.specularStrength", 1.0f);
-                basicLightingShader.SetUniform1f("u_Material.alpha", 1.0f);//TODO: OIT bc alpha is tied to draw order (don't want to bother to distance-sort every object every tick)
-                basicLightingShader.SetUniform1f("u_Material.reflectivity", 0.3f);//temp value for testing, would need a reflection map to be accurate
-                basicLightingShader.SetUniform1f("u_Material.ior", 1.0f);
-                basicLightingShader.SetUniform1i("u_Envmap", 25);
+                drawingShader.SetUniform1i("u_Material.hasDiffuse", 1);
+                drawingShader.SetUniform1i("u_Material.hasSpecular", 1);
+                drawingShader.SetUniform1i("u_Material.hasEmissive", 1);
+                drawingShader.SetUniform1i("u_Material.diffuseMap", 10);
+                drawingShader.SetUniform1i("u_Material.specularMap", 11);
+                drawingShader.SetUniform1i("u_Material.emissiveMap", 12);
+                drawingShader.SetUniform1f("u_Material.shininess", 64.f);
+                drawingShader.SetUniform1f("u_Material.specularStrength", 1.0f);
+                drawingShader.SetUniform1f("u_Material.alpha", 1.0f);//TODO: OIT bc alpha is tied to draw order (don't want to bother to distance-sort every object every tick)
+                drawingShader.SetUniform1f("u_Material.reflectivity", 0.3f);//temp value for testing, would need a reflection map to be accurate
+                drawingShader.SetUniform1f("u_Material.ior", 1.0f);
+                drawingShader.SetUniform1i("u_Envmap", 25);
 
                 // Stencil testing experimentation: object outlining (based on learnopengl.com but edited because disabling depth testing caused issues with the light cubes
                 if (enableOutline)
@@ -613,12 +650,12 @@ int main()
                     cube->SetEulerRotation(glm::vec3(angle, angle * 0.3, angle * 0.5));
                     model = cube->GetModelMatrix();
                     // MVP = projection * view * model;
-                    basicLightingShader.SetUniformMat4f("u_Model", model);
-                    // basicLightingShader.SetUniformMat4f("u_MVP", MVP);
+                    drawingShader.SetUniformMat4f("u_Model", model);
+                    // drawingShader.SetUniformMat4f("u_MVP", MVP);
                     cube->Draw();
                 }
             }
-            basicLightingShader.Unbind();
+            drawingShader.Unbind();
             basicUnlitShader.Bind();
             if (!SPONZA_MAP)
             {
@@ -776,6 +813,7 @@ int main()
                 ImGui::Combo("Visual debug", &visualDebugMode, visualDebugList, IM_ARRAYSIZE(visualDebugList));
                 ImGui::Checkbox("Cube outline", &enableOutline);
                 if (enableOutline) ImGui::ColorEdit4("Outline", &outlineColor[0]);
+                if(ImGui::Checkbox("Exploded view", &explodedView)) drawingShaderPtr = explodedView ? &explodeShader : &basicLightingShader;
                 if (ImGui::Checkbox("VSync", &vSync)) appWindow.ToggleVsync();
                 if (!vSync)
                 {

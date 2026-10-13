@@ -9,12 +9,13 @@
 class Shader
 {
 private:
-    std::string m_VertexShaderPath, m_FragmentShaderPath;
+    //TODO: aaaaaaaa i don't like this OOP style anymore, it'd be better to just store a KEY=handle and just init the shader with a static CreateShader() function that returns the handle (tho it'd need more thoughts to add hot-reloading)
+    std::string m_VertexShaderPath, m_FragmentShaderPath, m_GeometryShaderPath;
     unsigned int m_HandlerID;
     std::unordered_map<std::string, int> m_UniformLocations;
 
 public:
-	Shader(const std::string& vertexShaderPath, const std::string& fragmentShaderPath);
+	Shader(const std::string& vertexShaderPath, const std::string& fragmentShaderPath, const std::string& geometryShaderPath=std::string());
 	~Shader();
 
     void Reload();
@@ -36,7 +37,7 @@ public:
 
 private:
     unsigned int CreateShader(GLenum shaderType, const std::string& shaderFilePath);
-    unsigned int CreateProgram(const std::string& vertexShaderPath, const std::string& fragmentShaderPath);
+    unsigned int CreateProgram();
 
     int GetUniformLocation(const std::string& name);
 };

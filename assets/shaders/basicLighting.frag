@@ -131,6 +131,8 @@ void main()
         return;
     }
 
+    if(u_Material.alpha==0) discard;
+
     vec4 materialDiffuseColor = u_Material.hasDiffuse ? texture(u_Material.diffuseMap, vertexTex) : vec4(u_Material.diffuseColor, u_Material.alpha);
     if(materialDiffuseColor.a<=0.5) discard; // for sponza scene bruh
     vec4 materialAmbientColor = u_Material.hasDiffuse ? materialDiffuseColor : vec4(u_Material.ambientColor, 1);
@@ -167,7 +169,7 @@ void main()
 
     vec4 finalColor = resultColor + materialEmissiveColor;
     finalColor += vec4(CalcReflectivity(), 1);
-    finalColor += vec4(CalcRefraction(), 1);
+    if(u_Material.alpha<1.0) finalColor += vec4(CalcRefraction(), 1);
 
     // Fog test (to move to a special shader when I know how to combine shaders without having to do 2 draw calls)
     if(u_FogEnabled)

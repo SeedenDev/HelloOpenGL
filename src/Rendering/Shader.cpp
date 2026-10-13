@@ -5,10 +5,10 @@
 #include <glm/gtc/type_ptr.hpp>
 #include "GlobalUtil.h"
 
-Shader::Shader(const std::string& vertexShaderPath, const std::string& fragmentShaderPath)
-    : m_VertexShaderPath(vertexShaderPath), m_FragmentShaderPath(fragmentShaderPath)
+Shader::Shader(const std::string& vertexShaderPath, const std::string& fragmentShaderPath, const std::string& geometryShaderPath)
+    : m_VertexShaderPath(vertexShaderPath), m_FragmentShaderPath(fragmentShaderPath), m_GeometryShaderPath(geometryShaderPath)
 {
-    m_HandlerID = CreateProgram(vertexShaderPath, fragmentShaderPath);
+    m_HandlerID = CreateProgram();
 }
 
 Shader::~Shader()
@@ -18,10 +18,10 @@ Shader::~Shader()
 
 void Shader::Reload()
 {
-    const unsigned int rendererID = CreateProgram(m_VertexShaderPath, m_FragmentShaderPath);
+    const unsigned int rendererID = CreateProgram();
     if (rendererID == 0)
     {
-        std::cout << "Error: reloading shader program failed!" << std::endl;
+        std::cout << "ERROR: Reloading shader program failed: program is invalid." << std::endl;
         return;
     }
     glDeleteProgram(m_HandlerID);
@@ -102,25 +102,46 @@ unsigned int Shader::CreateShader(const GLenum shaderType, const std::string& sh
         glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &length);
         char* log = (char*) alloca(length * sizeof(char)); // memory on the stack but freed when leaving the function not the scope /!\ to use with caution
         glGetShaderInfoLog(shader, length, NULL, log);
-        std::cout << "ERROR::SHADER::" << (shaderType == GL_VERTEX_SHADER ? "VERTEX" : "FRAGMENT") << "::COMPILATION_FAILED\n" << log << std::endl;
+        const char* shaderTypeName = "UNKNOWN";
+        switch(shaderType) {
+            case GL_VERTEX_SHADER: shaderTypeName = "VERTEX"; break;
+            case GL_FRAGMENT_SHADER: shaderTypeName = "FRAGMENT"; break;
+            case GL_GEOMETRY_SHADER: shaderTypeName = "GEOMETRY"; break;
+            default: break;
+        }
+        std::cout << "ERROR::SHADER::" << shaderTypeName << "::COMPILATION_FAILED\n" << log << std::endl;
         glDeleteShader(shader);
         return 0;
     }
     return shader;
 }
 
-unsigned int Shader::CreateProgram(const std::string& vertexShaderPath, const std::string& fragmentShaderPath)
+unsigned int Shader::CreateProgram()
 {
-    const unsigned int vertexShader = CreateShader(GL_VERTEX_SHADER, vertexShaderPath);
-    const unsigned int fragShader = CreateShader(GL_FRAGMENT_SHADER, fragmentShaderPath);
+//TODO: also, rather than doing that and deleting it at the end,in case of one shader is reused in another program, i should just..load every shader once
+    // then attach them in their relevant shader(s) and only after all this init part, delete every shader
+    const unsigned int vertexShader = CreateShader(GL_VERTEX_SHADER, m_VertexShaderPath);
+    const unsigned int fragShader = CreateShader(GL_FRAGMENT_SHADER, m_FragmentShaderPath);
+    const unsigned int geometryShader = m_GeometryShaderPath.empty() ? 0 : CreateShader(GL_GEOMETRY_SHADER, m_GeometryShaderPath);
+
+    if(vertexShader==0 || fragShader==0) {
+        std::cout << "ERROR: Aborting shader program creation: either the vertex or fragment shader is invalid" << std::endl;
+        return 0;
+    }
 
     const unsigned int shaderProgram = glCreateProgram();
     glAttachShader(shaderProgram, vertexShader);
     glAttachShader(shaderProgram, fragShader);
+    if(geometryShader!=0) glAttachShader(shaderProgram, geometryShader);
     glLinkProgram(shaderProgram);
+
+    glDetachShader(shaderProgram, vertexShader);
+    glDetachShader(shaderProgram, fragShader);
+    if(geometryShader!=0) glDetachShader(shaderProgram, geometryShader);
 
     glDeleteShader(vertexShader);
     glDeleteShader(fragShader);
+    if(geometryShader!=0) glDeleteShader(geometryShader);
 
     /* Error handling */
     int success;
@@ -135,8 +156,6 @@ unsigned int Shader::CreateProgram(const std::string& vertexShaderPath, const st
         glDeleteProgram(shaderProgram);
         return 0;
     }
-    glDetachShader(shaderProgram, vertexShader);
-    glDetachShader(shaderProgram, fragShader);
     return shaderProgram;
 }
 
@@ -144,7 +163,7 @@ unsigned int Shader::CreateProgram(const std::string& vertexShaderPath, const st
 int Shader::GetUniformLocation(const std::string& name)
 {
     if (const auto x = m_UniformLocations.find(name); x != m_UniformLocations.end()) return x->second;
-    
+
     int location = glGetUniformLocation(m_HandlerID, name.c_str());
     if (location == -1)
         std::cout << "Warning: uniform " << name << " not found!" << std::endl;

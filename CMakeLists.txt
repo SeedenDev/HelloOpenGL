@@ -98,13 +98,6 @@ if (MSVC)
     target_compile_options("${EXEC_TARGET_NAME}" PRIVATE /UUNICODE /U_UNICODE /utf-8)
 endif()
 
-# trying to make renderdoc work (on linux) (https://github.com/baldurk/renderdoc/issues/853)
-#set(DEBUG_RENDERDOC OFF)
-#if(DEBUG_RENDERDOC EQUAL ON)
-#    set(GLFW_BUILD_X11 ON CACHE BOOL "" FORCE)
-#    set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
-#endif()
-
 # lib options
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE) # static lib (used by GLFW, Assimp, libcurl)
 

@@ -2,18 +2,19 @@
 Small rendering engine done while learning OpenGL from several sources on the web, mostly following the tutorials from [LearnOpenGL.com]((https://learnopengl.com/)).
 My first project written in C++ too, I'm learning it at the same time, refactoring some part when I learn new things.
 
-I intend to archive this repository as soon as I'm done with the TODOs - or rather with [LearnOpenGL.com](https://learnopengl.com/)'s tutorials - to start from scratch on cleaner 
-basis with better code architecture. This project started very quickly to become a design trap as I was a complete , but it's a learning project where I "dump" individual stuff inside a bunch of other stuff, without thinking much
-about it generally, so please take this into consideration when reading it. And if you have any tip feel free to open an issue or contact me on Discord! :)beginner, and even thought I could refactor everything 
-I think it'd waste more time than starting anew.
-Obviously, the second try will also be pretty bad I guess, but surely not so closed to expanding features as this one. 
-I've already learnt a lot from this project, and more globally since I've started learning C++/OpenGL (including other means like browsing opensource code)
-so next time it'll be better :) Moreover, it'll allow me to consolidate my knowledge by writing again what I already know - or think I know that will show me I forgot them haha.
+I intend to archive this repository as soon as I'm done with the TODOs - or rather with [LearnOpenGL.com](https://learnopengl.com/)'s tutorials - to start from scratch a new rendering engine
+with better code architecture. This project has become quite early a design trap as I was a complete beginner, and even thought I could refactor everything I don't want to
+waste time on refactoring if its only purpose is to make the code looks cleaner. I have to use as much as free time I have to learn more about graphics.
+So yup, learning project, please take this into consideration when reading it, and if you have any tip feel free to open an issue or contact me on Discord! :)
 
-So yep disclaimer: keep in mind I acknowledge this code is really bad, I don't want to refactor it so it'll stay bad and become even worse as more features will be added
-throughout the tutorials. I don't care anymore about it being clean, I'll just go forward and learn graphics.
-Btw, the TODO list below is more of a general TODO list for any of C++ projects, I'll progressively go through it adding more options for building with CMake,
-and I'll probably implement those on any project I'll actively be working on before backporting it to my older projects.
+Obviously, the second try will also be pretty bad I guess, but surely not as bad as this one (I really did a great job making features close to expansions lol). 
+I've already learnt a lot from this project, and more globally since I've started learning C++/OpenGL (including other means like browsing opensource code)
+so next time it'll be better :) Moreover, it'll allow me to consolidate my knowledge by writing again what I already know - and what I think I remembered that will show me I forgot them haha.
+
+Btw, the TODO list below is more of a general TODO list for any of my C++ projects, I'll progressively go through it adding more options for building with CMake,
+and I'll probably implement those on any project I'll actively be working on, eventually backporting them to my older projects (maybe).
+
+Purposefully not using DSA in this project. I'll use it in the future ones.
 
 ## Features
 - Basic lighting (Phong model) with point/directional lights including spotlights/flashlight
@@ -24,7 +25,7 @@ and I'll probably implement those on any project I'll actively be working on bef
 - Blending BUT without transparent textures support (scene's elements are not sorted so it'd be bad but I don't want to spend time on it as OIT exists)
 - Skybox
 - Basic fog system
-- FPS flying camera
+- FPS flying camera (free cam)
 - Scene editor (no load/save) for lights and cubes using Dear ImGui
 - and other runtime settings via Dear Imgui
 
@@ -41,7 +42,7 @@ and I'll probably implement those on any project I'll actively be working on bef
 - More rendering stuff, but in the first place finish at least [LearnOpenGL.com](https://learnopengl.com/) tutorials.
 - Optimise models loading (very long atm)
 - Change how asm output and preprocessed output is handled (custom target?)
-- More CMake stuff (cross-compilation to more targets and w/ more options, more Windows setup choices)
+- More CMake stuff (cross-compilation to more targets and w/ more options, more Windows setup choices, DIST build/run config)
 - Once MinGW GCC/Clang build presets (with ninja) are there for native Windows: test that the -mwindows linker flag is working (windowed app = no console)
 - Test on Windows using Visual Studio 2026
 - Make the project works on Windows ARM64 and Linux Aarch64 eventually

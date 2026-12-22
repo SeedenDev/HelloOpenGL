@@ -20,7 +20,7 @@ CMakeUserPresets.json
 *compile_commands.json
 
 # IDEs
-.idea/**
+#.idea/** keep codeStyles and inspectionProfiles for this project
 .vs/
 .vscode/
 **.sln

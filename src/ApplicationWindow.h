@@ -5,6 +5,7 @@
 #include <glad/glad.h> //needed to import it here bc has to be before glfw (even tho i'm using glad only in the cpp file)
 #include <GLFW/glfw3.h>
 
+//TODO: NOT A CLASS BZGYIZFGHZUIFI JUST STATIC ACCESS AS THE WINDOW MANAGER
 class ApplicationWindow
 {
 private:

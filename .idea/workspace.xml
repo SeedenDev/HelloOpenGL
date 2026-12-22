@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/CodeEditing/TypingAssist/Cpp/CloseBlockComment/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="10" type="long" />
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/LiveTemplatesHousekeeping/HotspotSessionHintIsShown/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/OptionsDialog/SelectedPageId/@EntryValue" value="CppFormatterOtherPage" type="string" />
+  </component>
+  <component name="CMakePresetLoader">{
+  &quot;useNewFormat&quot;: true
+}</component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeReloadState">
+    <option name="reloaded" value="true" />
+  </component>
+  <component name="CMakeRunConfigurationManager">
+    <generated>
+      <config projectName="HelloOpenGL" targetName="HelloOpenGLExec" />
+      <config projectName="HelloOpenGL" targetName="assimp" />
+      <config projectName="HelloOpenGL" targetName="libcurl_object" />
+      <config projectName="HelloOpenGL" targetName="glad" />
+      <config projectName="HelloOpenGL" targetName="curl-ca-bundle" />
+      <config projectName="HelloOpenGL" targetName="curl-lint" />
+      <config projectName="HelloOpenGL" targetName="stb" />
+      <config projectName="HelloOpenGL" targetName="libcurl_static" />
+      <config projectName="HelloOpenGL" targetName="update_mappings" folderName="GLFW3" />
+      <config projectName="HelloOpenGL" targetName="curl_uninstall" />
+      <config projectName="HelloOpenGL" targetName="zlibstatic" />
+      <config projectName="HelloOpenGL" targetName="curl-ca-firefox" />
+      <config projectName="HelloOpenGL" targetName="glfw" folderName="GLFW3" />
+      <config projectName="HelloOpenGL" targetName="curl-optiontable" />
+      <config projectName="HelloOpenGL" targetName="glm" />
+      <config projectName="HelloOpenGL" targetName="imgui" />
+    </generated>
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug" PROFILE_DISPLAY_NAME="Linux x64 (GCC) Debug" ENABLED="true" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/linux-x64-gcc-ninja" />
+      <configuration PROFILE_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-release" PROFILE_DISPLAY_NAME="Linux x64 (GCC) Release" ENABLED="true" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/linux-x64-gcc-ninja" />
+      <configuration PROFILE_NAME="linux-x64-clang-ninja - linux-x64-clang-ninja-debug" PROFILE_DISPLAY_NAME="Linux x64 (Clang) Debug" ENABLED="true" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/linux-x64-clang-ninja" />
+      <configuration PROFILE_NAME="linux-x64-clang-ninja - linux-x64-clang-ninja-release" PROFILE_DISPLAY_NAME="Linux x64 (Clang) Release" ENABLED="true" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/linux-x64-clang-ninja" />
+      <configuration PROFILE_NAME="cc-windows-x64-mingw-ninja - cc-windows-x64-mingw-ninja-debug" PROFILE_DISPLAY_NAME="Windows x64 CC (MinGW) Debug" ENABLED="true" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/mingw-x64-gcc" />
+      <configuration PROFILE_NAME="cc-windows-x64-mingw-ninja - cc-windows-x64-mingw-ninja-release" PROFILE_DISPLAY_NAME="Windows x64 CC (MinGW) Release" ENABLED="true" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/mingw-x64-gcc" />
+      <configuration PROFILE_NAME="linux-x64-gcc-ninja" PROFILE_DISPLAY_NAME="Linux x64 (GCC)" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/linux-x64-gcc-ninja" />
+      <configuration PROFILE_NAME="linux-x64-clang-ninja" PROFILE_DISPLAY_NAME="Linux x64 (Clang)" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/linux-x64-clang-ninja" />
+      <configuration PROFILE_NAME="windows-x64-msvc-vs2022" PROFILE_DISPLAY_NAME="Windows x64 (MSVC, VS 2022)" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/windows-x64-msvc-vs2022" />
+      <configuration PROFILE_NAME="windows-x64-msvc-vs2026" PROFILE_DISPLAY_NAME="Windows x64 (MSVC, VS 2026)" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/windows-x64-msvc-vs2026" />
+      <configuration PROFILE_NAME="cc-windows-x64-mingw-ninja" PROFILE_DISPLAY_NAME="Windows x64 CC (MinGW)" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/mingw-x64-gcc" />
+      <configuration PROFILE_NAME="windows-x64-msvc-vs2022 - windows-x64-msvc-vs2022-debug" PROFILE_DISPLAY_NAME="Windows x64 (MSVC-VS22) Debug" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/windows-x64-msvc-vs2022" />
+      <configuration PROFILE_NAME="windows-x64-msvc-vs2022 - windows-x64-msvc-vs2022-release" PROFILE_DISPLAY_NAME="Windows x64 (MSVC-VS22) Release" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/windows-x64-msvc-vs2022" />
+      <configuration PROFILE_NAME="windows-x64-msvc-vs2026 - windows-x64-msvc-vs2026-debug" PROFILE_DISPLAY_NAME="Windows x64 (MSVC-VS26) Debug" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/windows-x64-msvc-vs2026" />
+      <configuration PROFILE_NAME="windows-x64-msvc-vs2026 - windows-x64-msvc-vs2026-release" PROFILE_DISPLAY_NAME="Windows x64 (MSVC-VS26) Release" ENABLED="false" FROM_PRESET="true" GENERATION_DIR="$PROJECT_DIR$/build/windows-x64-msvc-vs2026" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="d05137be-798b-4297-8957-f7bcaf27218c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.clang-format" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.clang-tidy" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/HelloOpenGL.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/Project.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/discord.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/fileTemplates/internal/C Header File.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/fileTemplates/internal/C Source File.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/fileTemplates/internal/C++ Class Header.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/fileTemplates/internal/C++ Class.cc" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/CustomClangTidy.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/runConfigurations/HelloOpenGL.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/runConfigurations/RunNoBuild.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Asset/AssetsManager.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Asset/AssetsManager.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Asset/Material.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Asset/ShaderAsset.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Asset/ShaderAsset.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Asset/TextureAsset.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Asset/TextureAsset.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Data/OGLMesh.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Data/OGLMesh.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/GpuData.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/OGLDataManager.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/OGLDataManager.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/OGLResourcesManager.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/OGLResourcesManager.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/RenderData.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Renderer.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Renderer.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/RendererCommands.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/RendererCommands.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Resources/OGLFramebuffer.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Resources/OGLFramebuffer.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Resources/OGLProgram.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Resources/OGLProgram.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Resources/OGLShader.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Resources/OGLShader.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Resources/OGLTexture.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Resources/OGLTexture.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rendering/Resources/VertexArray.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Scene/LightObject.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Scene/LightObject.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Scene/Scene.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Scene/Scene.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Scene/SceneManager.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Scene/SceneManager.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Scene/SceneObject.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Scene/SceneObject.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Util/ImageUtil.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Util/NamedIdMap.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hoglpch.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hoglpch.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shaders/basicLighting.frag" beforeDir="false" afterPath="$PROJECT_DIR$/assets/shaders/basicLighting.frag" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shaders/basicLighting.vert" beforeDir="false" afterPath="$PROJECT_DIR$/assets/shaders/basicLighting.vert" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Application.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Application.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ApplicationWindow.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/ApplicationWindow.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ApplicationWindow.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/ApplicationWindow.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/GLUtil.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/GLUtil.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/GlobalUtil.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/GlobalUtil.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/GlobalUtil.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/GlobalUtil.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ImGuiDebugInterface.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/ImGuiDebugInterface.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/DirectionalLight.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/DirectionalLight.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/Flashlight.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/Flashlight.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/GlobalLight.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/GlobalLight.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/LightSource.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/LightSource.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/PointLight.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/PointLight.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/Spotlight.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Lights/Spotlight.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/Framebuffer.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/Framebuffer.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/IndexBuffer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rendering/Resources/IndexBuffer.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/IndexBuffer.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rendering/Resources/IndexBuffer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/Material.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/Material.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Asset/Material.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/ModelLoader.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Asset/ModelLoader.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/ModelLoader.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Asset/ModelLoader.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/Shader.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/Shader.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/Texture.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/Texture.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/VertexArray.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/VertexArray.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rendering/Resources/VertexArray.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/VertexBuffer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rendering/Resources/VertexBuffer.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/VertexBuffer.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rendering/Resources/VertexBuffer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rendering/VertexLayout.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rendering/VertexLayout.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Scene/Camera.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Scene/Camera.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Scene/Camera.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Scene/Camera.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Scene/Cube.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Scene/Cube.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Scene/Quad.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Scene/Quad.h" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="repository" />
+    </option>
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="CurrentDebugProfile">
+    <option name="debugProfileId" value="2df6ce50-0fc6-4b06-a2bf-ad748adf52cd" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug" />
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="CMakeLists.txt" />
+      </list>
+    </option>
+    <option name="SCHEME" value="Project" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="cmake-setup" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;SeedenDev&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:SeedenDev/HelloOpenGL.git&quot;,
+    &quot;accountId&quot;: &quot;ff475985-852f-4941-a1be-a41e3a0d9925&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/src/Rendering/Resources/OGLProgram.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/src/Rendering/Resources/OGLProgram.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/src/Rendering/Resources/OGLShader.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/src/Rendering/Resources/OGLShader.h" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="MacroExpansionManager">
+    <option name="directoryName" value="G81es5bm" />
+  </component>
+  <component name="NamedScopeManager">
+    <scope name="SrcAssetsOnly" pattern="((file[HelloOpenGL]:src//*||file[HelloOpenGL]:assets//*)&amp;&amp;!file[HelloOpenGL]:cmake//*||file[HelloOpenGL]:*)&amp;&amp;!file:.clang-format&amp;&amp;!file:.clang-tidy&amp;&amp;!file:.gitattributes&amp;&amp;!file:.gitignore&amp;&amp;!file:.gitmodules&amp;&amp;!file:imgui.ini&amp;&amp;!file:LICENSE.txt&amp;&amp;!file:README.md&amp;&amp;!file:renderdoc-settings.cap" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2026" />
+    <option name="minorVersion" value="2" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3IahfTcBkYWfqU6f59IaOFzxynK" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+    <ConfirmationsSetting value="1" id="Remove" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "CMake Application.HelloOpenGL.executor": "Run",
+    "CMake Application.RunNoBuild.executor": "Run",
+    "CMake Application.RunWithoutBuilding.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "RunOnceActivity.west.config.association.type.startup.service": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "cf.advertisement.text.overridden": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "rewrite",
+    "last_opened_file_path": "/home/seeden/Dev/CPP/HelloOpenGL/src/Rendering/OpenGL/Resources",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "org.rust.first.attach.projects": "true",
+    "run.code.analysis.last.selected.profile": "pCustomClangTidy",
+    "settings.editor.selected.configurable": "discord-application",
+    "settings.editor.splitter.proportion": "0.2609582"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/Rendering/OpenGL/Resources" />
+      <recent name="$PROJECT_DIR$/src/Rendering" />
+      <recent name="$PROJECT_DIR$/assets/shaders" />
+      <recent name="$PROJECT_DIR$" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/Rendering" />
+      <recent name="$PROJECT_DIR$/src/Asset" />
+      <recent name="$PROJECT_DIR$/src/Rendering/OpenGL/Resources" />
+      <recent name="$PROJECT_DIR$/src/Rendering/OpenGL/Data" />
+      <recent name="$PROJECT_DIR$/src/Scene" />
+    </key>
+  </component>
+  <component name="RunManager" selected="CMake Application.HelloOpenGL">
+    <configuration name="assimp" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="assimp" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="curl-ca-bundle" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="curl-ca-bundle" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="curl-ca-firefox" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="curl-ca-firefox" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="curl-lint" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="curl-lint" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="curl-optiontable" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="curl-optiontable" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="curl_uninstall" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="curl_uninstall" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="glad" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="glad" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="glfw" type="CMakeRunConfiguration" factoryName="Application" folderName="GLFW3" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="glfw" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="glm" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="glm" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="imgui" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="imgui" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="libcurl_object" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="libcurl_object" CONFIG_NAME="cc-windows-x64-mingw-ninja - cc-windows-x64-mingw-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="libcurl_static" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="libcurl_static" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="stb" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="stb" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="update_mappings" type="CMakeRunConfiguration" factoryName="Application" folderName="GLFW3" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="update_mappings" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="zlibstatic" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HelloOpenGL" TARGET_NAME="zlibstatic" CONFIG_NAME="linux-x64-gcc-ninja - linux-x64-gcc-ninja-debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="CMake Application.glfw" />
+      <item itemvalue="CMake Application.update_mappings" />
+      <item itemvalue="CMake Application.assimp" />
+      <item itemvalue="CMake Application.curl-ca-bundle" />
+      <item itemvalue="CMake Application.curl-ca-firefox" />
+      <item itemvalue="CMake Application.curl-lint" />
+      <item itemvalue="CMake Application.curl-optiontable" />
+      <item itemvalue="CMake Application.curl_uninstall" />
+      <item itemvalue="CMake Application.glad" />
+      <item itemvalue="CMake Application.glm" />
+      <item itemvalue="CMake Application.imgui" />
+      <item itemvalue="CMake Application.libcurl_object" />
+      <item itemvalue="CMake Application.libcurl_static" />
+      <item itemvalue="CMake Application.stb" />
+      <item itemvalue="CMake Application.zlibstatic" />
+      <item itemvalue="CMake Application.HelloOpenGL" />
+      <item itemvalue="CMake Application.RunNoBuild" />
+    </list>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="d05137be-798b-4297-8957-f7bcaf27218c" name="Changes" comment="" />
+      <created>1788008689538</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1788008689538</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VCPKGProject">
+    <isAutomaticCheckingOnLaunch value="false" />
+    <isAutomaticFoundErrors value="true" />
+    <isAutomaticReloadCMake value="true" />
+    <isAutomaticBootstrapAfterUpdate value="false" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

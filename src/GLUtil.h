@@ -4,6 +4,15 @@
 
 namespace GLUtil
 {
+	inline GLenum GetShaderTypeFromExt(const std::string& shaderFile) {
+		const size_t& extPos = shaderFile.find_last_of('.');
+		const std::string ext = shaderFile.substr(extPos+1);
+		if(ext=="vert") return GL_VERTEX_SHADER;
+		if(ext=="frag") return GL_FRAGMENT_SHADER;
+		if(ext=="geom") return GL_GEOMETRY_SHADER;
+		return 0;
+	}
+
 	inline unsigned int GetSizeOfGLType(const GLenum type)
 	{
 		switch (type)
@@ -13,6 +22,12 @@ namespace GLUtil
 		default: return 0;
 		}
 		return 0;
+	}
+
+	inline int GetHandleAtActiveTextureSlot() {
+		GLint handle;
+		glGetIntegerv(GL_TEXTURE_BINDING_2D, &handle);
+		return handle;
 	}
 
 	// From https://learnopengl.com/In-Practice/Debugging adapted for glad2

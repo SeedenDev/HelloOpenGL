@@ -6,8 +6,7 @@ in vec2 vertexTex;
 in vec3 vertexWorldPos;
 in vec3 vertexComputedNormal;
 
-struct Material 
-{
+struct Material {
     bool hasDiffuse;
     bool hasSpecular;
     bool hasEmissive;
@@ -28,8 +27,7 @@ struct Material
 };
 uniform Material u_Material;
 
-struct Light 
-{
+struct Light {
     vec4 position; // with global/point/spot
     vec4 direction; // with directional/spot
     vec4 ambient; // usually low intensity because it's ambient lighting
@@ -48,8 +46,7 @@ struct Light
 };
 
 uniform int u_LightCount;
-layout(std430) buffer u_LightsBuffer
-{
+layout(std430, binding = 0) buffer u_LightsBuffer {
     Light u_Lights[];
 };
 /*
@@ -74,20 +71,17 @@ uniform float u_FogMax;
 // Another experiment (from learnopengl.com => depth testing)
 float near = 0.1; 
 float far  = 100.0; 
-float LinearizeDepth(float depth) 
-{
+float LinearizeDepth(float depth){
     float z = depth * 2.0 - 1.0;
     return (2.0 * near * far) / (far + near - z * (far - near));	
 }
-float GetDepth()
-{
+float GetDepth(){
     return LinearizeDepth(gl_FragCoord.z) / far;
 }
 
 // Environmental mapping
 uniform samplerCube u_Envmap;
-vec3 CalcReflectivity()
-{
+vec3 CalcReflectivity(){
     if(u_Material.reflectivity==0.0) return vec3(0);
     vec3 viewDir = normalize(vertexWorldPos-u_CameraPos);
     vec3 reflectedRay = reflect(viewDir, normalize(vertexComputedNormal));
@@ -95,8 +89,7 @@ vec3 CalcReflectivity()
     return texture(u_Envmap, reflectedRay).rgb * u_Material.reflectivity;
 }
 //TODO: add refraction for when the light comes out of the object(which means the normal from which it comes out mhm..), atm single-sided refraction (in)
-vec3 CalcRefraction()
-{
+vec3 CalcRefraction(){
     if(u_Material.ior==1.0) return vec3(0);
     float srcIOR = 1.0;//air IOR (TODO: from mat to mat refraction, not only air)
     float destIOR = u_Material.ior;
@@ -118,15 +111,12 @@ vec4 CalcPointLight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec
 vec4 CalcSpotlight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir);
 vec4 CalcAttenuationSpotlight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir);
 
-void main()
-{
-    if(u_VisualDebugMode==1)
-    {
+void main(){
+    if(u_VisualDebugMode==1){
         outColor = vec4(vec3(GetDepth()), 1.0);
         return;
     }
-    else if(u_VisualDebugMode==2)
-    {
+    else if(u_VisualDebugMode==2){
         outColor = vec4(normalize(vertexComputedNormal), 1.0);
         return;
     }
@@ -138,7 +128,7 @@ void main()
     vec4 materialAmbientColor = u_Material.hasDiffuse ? materialDiffuseColor : vec4(u_Material.ambientColor, 1);
     vec4 materialSpecularColor = u_Material.hasSpecular ? texture(u_Material.specularMap, vertexTex) : vec4(u_Material.specularColor, 1);
     materialSpecularColor *= u_Material.specularStrength;
-    vec4 materialEmissiveColor = u_Material.hasEmissive ? texture(u_Material.emissiveMap, vertexTex/*+vec2(0, u_Time)*/): vec4(u_Material.emissiveColor, 1);
+    vec4 materialEmissiveColor = u_Material.hasEmissive ? texture(u_Material.emissiveMap, vertexTex+vec2(0, u_Time)): vec4(u_Material.emissiveColor, 1);
     //TODO: see if emission should really have a mask depending on the specular in any situation or if it just here (thinking about animated textures, seems a great challenge with emission)
     vec4 emissiveMask = step(vec4(1), vec4(1)-materialSpecularColor);
     materialEmissiveColor *= emissiveMask;
@@ -151,9 +141,8 @@ void main()
 
     vec4 resultColor = vec4(0, 0, 0, u_Material.alpha);
 
-    //TODO: ambient should not be additive. Objects should have an lighting ambient value.
-    for(int i = 0; i < u_LightCount; i++)
-    {
+    //TODO: ambient should not be additive. Objects should have a lighting ambient value.
+    for(int i = 0; i < u_LightCount; i++){//TODO: length(u_Lights) ?????
         Light light = u_Lights[i];
         if(light.type==0) resultColor += CalcGlobalLight(light, materialAmbientColor, materialDiffuseColor, materialSpecularColor, normal, viewDir);
         else if(light.type==1) resultColor += CalcDirLight(light, materialAmbientColor, materialDiffuseColor, materialSpecularColor, normal, viewDir);
@@ -172,8 +161,7 @@ void main()
     if(u_Material.alpha<1.0) finalColor += vec4(CalcRefraction(), 1);
 
     // Fog test (to move to a special shader when I know how to combine shaders without having to do 2 draw calls)
-    if(u_FogEnabled)
-    {
+    if(u_FogEnabled){
         vec4 fogColor = vec4(0.4, 0.4, 0.4, 1.0);
         float focFactor = (u_FogMax - viewDist) / (u_FogMax - u_FogMin);
         focFactor = clamp(focFactor, 0.0, 1.0);
@@ -183,25 +171,22 @@ void main()
 }
 
 // Light types
-vec4 CalcGlobalLight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir)
-{
-    vec3 lightFragDir = normalize(light.position.xyz - vertexWorldPos);
+vec4 CalcGlobalLight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir){
+    vec3 lightFragDir = normalize(vertexWorldPos-light.position.xyz);
     vec4 ambient = CalcAmbient(light.ambient.rgb, materialAmbient);
     vec4 diffuse = CalcDiffuse(light.diffuse.rgb, materialDiffuse, normal, lightFragDir);
     vec4 specular = CalcSpecular(light.specular.rgb, materialSpecular, normal, lightFragDir, viewDir);
     return ambient + diffuse + specular;
 }
-vec4 CalcDirLight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir)
-{
+vec4 CalcDirLight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir){
     vec3 lightDir = normalize(light.direction.xyz);
     vec4 ambient = CalcAmbient(light.ambient.rgb, materialAmbient);
     vec4 diffuse = CalcDiffuse(light.diffuse.rgb, materialDiffuse, normal, lightDir);
     vec4 specular = CalcSpecular(light.specular.rgb, materialSpecular, normal, lightDir, viewDir);
     return ambient + diffuse + specular;
 }
-vec4 CalcPointLight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir)
-{
-    vec3 lightFragDir = light.position.xyz - vertexWorldPos;
+vec4 CalcPointLight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir){
+    vec3 lightFragDir = vertexWorldPos-light.position.xyz;
     float lightDist = length(lightFragDir);
     lightFragDir = normalize(lightFragDir);
     float attenuation = 1.0 / (light.constant + light.linear * lightDist + light.quadratic * (lightDist*lightDist));
@@ -219,11 +204,10 @@ in vec4 vertexScreenPos;
 in vec4 vertexBasePos;
 uniform sampler2D u_SpotlightTexture;
 */
-vec4 CalcSpotlight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir)
-{
-    vec3 lightFragDir = normalize(light.position.xyz - vertexWorldPos);
+vec4 CalcSpotlight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4 materialSpecular, vec3 normal, vec3 viewDir){
+    vec3 lightFragDir = normalize(vertexWorldPos-light.position.xyz);
 
-    float theta = dot(lightFragDir, normalize(-light.direction.xyz));
+    float theta = dot(lightFragDir, normalize(light.direction.xyz));
     // Testing if the spot should lit the fragment
     if(theta <= light.innerCutOff && theta <= light.outerCutOff) return CalcAmbient(light.ambient.rgb, materialAmbient);
 
@@ -251,21 +235,18 @@ vec4 CalcSpotlight(Light light, vec4 materialAmbient, vec4 materialDiffuse, vec4
 }
 
 // Basic lighting
-vec4 CalcAmbient(vec3 lightAmbient, vec4 materialAmbient)
-{
+vec4 CalcAmbient(vec3 lightAmbient, vec4 materialAmbient){
     return vec4(lightAmbient, 1) * materialAmbient;
 }
 
-vec4 CalcDiffuse(vec3 lightDiffuse, vec4 materialDiffuse, vec3 normal, vec3 lightFragDir)
-{
-    float diffuseStrength = max(dot(normal, lightFragDir), 0.0);
+vec4 CalcDiffuse(vec3 lightDiffuse, vec4 materialDiffuse, vec3 normal, vec3 lightFragDir/*from light to frag*/){
+    float diffuseStrength = max(dot(normal, -lightFragDir), 0.0);
     return (materialDiffuse * diffuseStrength) * vec4(lightDiffuse, 1);
 }
 
-vec4 CalcSpecular(vec3 lightSpecular, vec4 materialSpecular, vec3 normal, vec3 lightFragDir, vec3 viewDir)
-{
+vec4 CalcSpecular(vec3 lightSpecular, vec4 materialSpecular, vec3 normal, vec3 lightFragDir/*from light to frag*/, vec3 viewDir){
     if(u_Material.shininess==0) return vec4(0); // Ignore specular
-    vec3 reflectDir = reflect(-lightFragDir, normal);
+    vec3 reflectDir = reflect(lightFragDir, normal);
     float specularFactor = pow(max(dot(viewDir, reflectDir), 0.0), u_Material.shininess);
     return (materialSpecular * specularFactor) * vec4(lightSpecular, 1);
 }

@@ -1,0 +1,12 @@
+# User-specific stuff
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+
+# In the future, runConfigurations should not be shared because they will become pre-generated with a more advanced CMake setup
+.idea/**/runConfigurations/**
+
+# Discord RichPresence plugin
+.idea/**/discord.xml

@@ -27,11 +27,25 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin/${TARGET_PLATFORM}/$
 include_directories("${CMAKE_CURRENT_SOURCE_DIR}/src")
 file(GLOB_RECURSE CPP_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
+# Target a microarchitecture level (https://x86-64.net/levels/). v3 is enough for 2015+ hardware, or should be. V4 is too recent.
+# Wasnt working until I switched glibc from cachyos repo to arch core repo. But I keep it here if one day I want to enforce some level (forbid older hardware to run)
+#add_compile_options("$<$<C_COMPILER_ID:GNU,Clang>:-march=x86-64-v3>")
+#add_compile_options("$<$<CXX_COMPILER_ID:GNU,Clang>:-march=x86-64-v3>")
+# No MSVC equivalent? I can go further into it, enabling extensions one by one for my needs (more optimisations?). Among the websites I wanna recheck when that comes:
+# https://stackoverflow.com/questions/77765315/equivalent-of-march-native-for-msvc (for future ARM support etc)
+# https://rfc.archlinux.page/0002-x86-64-v3-microarchitecture/ (interesting things on
+# https://maskray.me/blog/march-mcpu-mtune (compile vs optimise for the target architecture)
+# https://x86-64.net/check/ (the whole website but well here at the very bottom the is how to check it at runtime to choose a path)
+# https://renenyffenegger.ch/notes/development/languages/C-C-plus-plus/GCC/options/m_lowercase/arch
+# https://stackoverflow.com/questions/71229343/what-exactly-do-the-gcc-compiler-switches-mavx-mavx2-mavx512f-do
+
 add_executable("${EXEC_TARGET_NAME}" ${CPP_SOURCES})
 
+string(TIMESTAMP BUILD_TIME "%y%m%d.%H%M" UTC)
 target_compile_definitions("${EXEC_TARGET_NAME}" PRIVATE
-        "$<$<CONFIG:Debug>:DEBUG>"
-        "$<$<CONFIG:Release>:RELEASE>"
+        "$<$<CONFIG:Debug>:HOGL_DEBUG>"
+        "$<$<CONFIG:Release>:HOGL_RELEASE>"
+        "BUILD_VERSION=\"${PROJECT_VERSION}-${BUILD_TIME}\""# 1.0.0-261120.0903 FIXME: needs a CMake reload to be updated so it isnt very effective rn
 )
 
 target_compile_options("${EXEC_TARGET_NAME}" PRIVATE
@@ -46,10 +60,10 @@ target_compile_options("${EXEC_TARGET_NAME}" PRIVATE
 )
 
 #TODO: SIMD optimisation, test them one day, to see if it really helps for my little project. Check for other optimisation flags too.
-# btw, later in the real project maybe set a lower level of SIMD kike SSE2 and "set_source_files_properties()" or #pragma some files/functions
+# btw, later in the real project maybe set a lower level of SIMD like SSE2 and "set_source_files_properties()" or #pragma some files/functions
 # to use AVX2 if we know these would benefit from it a lot, whereas some other parts would perhaps be slowed down by it
 if(ENABLE_SIMD_OPTIMISATIONS)
-    message(STATUS "SIMP optimisation flags enabled for ${EXEC_TARGET_NAME}")
+    message(STATUS "SIMD optimisation flags enabled for ${EXEC_TARGET_NAME}")
     if(MSVC)
         target_compile_options("${EXEC_TARGET_NAME}" PRIVATE /arch:AVX2)
     else()
@@ -59,9 +73,10 @@ endif()
 
 #TODO: for gcc, test it on the real project to see if there are benefits or bugs. May need to be set to MSVC/Clang only (clang for win/linux/mac)
 # LTO (link time optimization)
-set_property(TARGET "${EXEC_TARGET_NAME}" PROPERTY INTERPROCEDURAL_OPTIMIZATION_DEBUG FALSE)
-set_property(TARGET "${EXEC_TARGET_NAME}" PROPERTY INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
-
+if(NOT MINGW) # Disabled for MinGW: https://stackoverflow.com/questions/60591742/mingw-gcc-multiple-definition-of-destructor-and-non-virtual-thunk
+    set_property(TARGET "${EXEC_TARGET_NAME}" PROPERTY INTERPROCEDURAL_OPTIMIZATION_DEBUG FALSE)
+    set_property(TARGET "${EXEC_TARGET_NAME}" PROPERTY INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
+endif()
 
 # MSVC/Windows/Visual Studio specifics
 set_target_properties("${EXEC_TARGET_NAME}" PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

@@ -3,6 +3,8 @@
 #include <glm/vec3.hpp>
 #include <glm/mat4x4.hpp>
 
+#include "Scene/LightObject.h"
+
 class Camera
 {
 private:
@@ -21,20 +23,16 @@ private:
     bool m_FirstCall = 1;
     double m_LastMouseX = 0, m_LastMouseY = 0;
 
+    // Attached flashlight
+    LightObject m_Flashlight = LightObject(0, {}, LightType::FLASHLIGHT);
+
 public:
-    static glm::vec3 s_WorldUp;
-
     explicit Camera(float aspectRatio);
-
     ~Camera();
 
     void Update(double deltaTime);
 
-    void SetAspectRatio(const float aspectRatio)
-    {
-        m_AspectRatio = aspectRatio;
-    }
-
+    void SetAspectRatio(const float aspectRatio){ m_AspectRatio = aspectRatio; }
     void SetHorizontalSpeed(const float speed) { m_HorizontalSpeed = speed ; }
     void SetVerticalSpeed(const float speed) { m_VerticalSpeed = speed; }
 
@@ -50,6 +48,5 @@ public:
     float GetYaw() const { return m_Yaw; }
     float GetPitch() const { return m_Pitch; }
 
-private:
-
+    const LightObject& GetFlashlight() const { return m_Flashlight; }
 };

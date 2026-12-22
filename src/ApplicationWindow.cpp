@@ -10,6 +10,10 @@
 
 ApplicationWindow* ApplicationWindow::s_Instance = nullptr;
 
+//TODO: i hate this is an instanced class and as the same time kinda a singleton, it's horrible design. But i don't want to refactor it for now bc
+// it'd mean rethink again the whole architecture and i don't have time for that, it's just very ugly and i want to learn more about opengl&graphics
+// spoiler in the end i refactored the whole architecture and i had an idea for this file, so it'll be soon rewritten
+
 ApplicationWindow::ApplicationWindow(const std::string& title, const int width, const int height)
     : m_Width(width), m_Height(height), m_AspectRatio((float) width / (float) height)
 {

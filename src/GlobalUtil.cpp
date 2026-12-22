@@ -16,21 +16,26 @@ glm::mat4 MathUtil::ComputeModelMatrix(const Geometry::Transform3D& transform)
     return model;
 }
 
-std::string Curl::GetRemoteImage(const std::string& url)
+static CURL* s_Curl = curl_easy_init(); // global init TODO: curl_easy_cleanup(s_Curl); + curl_global_cleanup(); at the end of the program?
+static size_t WriteToStringCallback(void* ptr, size_t size, size_t count, std::string* data)
+{
+    data->append((char*)ptr, size * count);
+    return size * count;
+}
+std::string Curl::GetRemoteData(const std::string& url)
 {
     std::string data;
-    CURL* curl = curl_easy_init();
-    if (curl) {
-        curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
-        curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0);
-        curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0);
-        curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, WriteToStringCallback);
-        curl_easy_setopt(curl, CURLOPT_WRITEDATA, &data);
-        const CURLcode result = curl_easy_perform(curl);
+    if (s_Curl) {
+        curl_easy_setopt(s_Curl, CURLOPT_URL, url.c_str());
+        curl_easy_setopt(s_Curl, CURLOPT_SSL_VERIFYPEER, 0);
+        curl_easy_setopt(s_Curl, CURLOPT_SSL_VERIFYHOST, 0);
+        curl_easy_setopt(s_Curl, CURLOPT_WRITEFUNCTION, WriteToStringCallback);
+        curl_easy_setopt(s_Curl, CURLOPT_WRITEDATA, &data);
+        const CURLcode result = curl_easy_perform(s_Curl);
         if (result != CURLE_OK)
             printf("error: %s\n", curl_easy_strerror(result));
-        curl_easy_cleanup(curl);
+        // curl_easy_cleanup(s_Curl);
     }
-    curl_global_cleanup();
+    // curl_global_cleanup();
     return data;
 }
